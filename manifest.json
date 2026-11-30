@@ -1,0 +1,11 @@
+{
+	"id": "link-rot-checker",
+	"name": "Link Rot Checker",
+	"version": "1.0.0",
+	"minAppVersion": "1.5.7",
+	"description": "Find the web links in your notes that no longer work, see which notes use them, and swap a dead link for its Wayback Machine copy in one click.",
+	"author": "Brian Zucker",
+	"authorUrl": "https://github.com/bzucker4",
+	"fundingUrl": "https://github.com/sponsors/bzucker4",
+	"isDesktopOnly": false
+}

@@ -1,0 +1,57 @@
+.link-rot-checker-modal .link-rot-checker-status {
+	margin-bottom: var(--size-4-3);
+}
+
+.link-rot-checker-group h3 {
+	margin-top: var(--size-4-4);
+}
+
+.link-rot-checker-row {
+	padding: var(--size-4-2) 0;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.link-rot-checker-row-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-2);
+	align-items: baseline;
+}
+
+.link-rot-checker-url {
+	word-break: break-all;
+}
+
+.link-rot-checker-code {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.link-rot-checker-places {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-1) var(--size-4-3);
+	font-size: var(--font-ui-small);
+	margin-top: var(--size-4-1);
+}
+
+.link-rot-checker-actions {
+	display: flex;
+	gap: var(--size-4-2);
+	margin-top: var(--size-4-2);
+}
+
+.link-rot-checker-actions:empty {
+	display: none;
+}
+
+.link-rot-checker-note {
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+	margin-top: var(--size-4-1);
+	word-break: break-all;
+}
+
+.link-rot-checker-done .link-rot-checker-url {
+	text-decoration: line-through;
+}
