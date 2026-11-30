@@ -1,6 +1,7 @@
 import { App, Modal, Notice, TFile } from 'obsidian';
 import { findSnapshot, isArchiveUrl } from './archive';
-import { CheckResult, describeResult, LinkStatus, PROBLEM_STATUSES, Requester } from './check';
+import { CheckResult, describeResult, LinkStatus, Requester } from './check';
+import { formatReportSummary, plural } from './report-summary';
 import { checkAll, collectOccurrences, Occurrence, replaceInFiles } from './scan';
 import type LinkRotCheckerPlugin from './main';
 
@@ -14,8 +15,6 @@ const GROUPS: readonly { status: LinkStatus; title: string; hint: string }[] = [
 /** How many places a link is listed in before the rest are summed up. */
 const MAX_PLACES_SHOWN = 5;
 const MS_PER_SECOND = 1000;
-
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 interface Problem {
 	url: string;
@@ -83,19 +82,12 @@ export class LinkReportModal extends Modal {
 			await this.plugin.saveResults(results, this.files.length === this.app.vault.getMarkdownFiles().length ? new Set(urls) : undefined);
 			if (!this.modalEl.isConnected) return;
 
-			const stoppedEarly = results.size < urls.length;
+			status.setText(formatReportSummary(results, urls.length, this.files.length));
 			const problems = urls
 				.flatMap((url) => {
 					const result = results.get(url);
 					return result === undefined || result.status === 'ok' ? [] : [{ url, result, places: occurrences.get(url) ?? [] }];
 				});
-			const counted = problems.filter((problem) => PROBLEM_STATUSES.includes(problem.result.status)).length;
-			const checkedNote = stoppedEarly ? ` Stopped after ${results.size} of ${urls.length}.` : '';
-			status.setText(
-				counted === 0
-					? `All ${plural(results.size, 'link')} work.${checkedNote}`
-					: `${plural(counted, 'broken link')} out of ${plural(results.size, 'link')} checked in ${plural(this.files.length, 'note')}.${checkedNote}`,
-			);
 			this.renderGroups(problems);
 		} catch (error) {
 			console.error('Link Rot Checker: the check failed', error);
