@@ -47,6 +47,9 @@ Copy `main.js`, `manifest.json` and `styles.css` into `<your vault>/.obsidian/pl
 
 ### Development
 
+[![Contributor setup on Linux / Node 24](https://github.com/bzucker4/obsidian-link-rot-checker/actions/workflows/contributor-setup.yml/badge.svg?branch=main&event=push)](https://github.com/bzucker4/obsidian-link-rot-checker/actions/workflows/contributor-setup.yml?query=branch%3Amain+event%3Apush)
+
+
 ```bash
 npm install
 npm test        # unit tests for finding links, checking them, saved results, archived copies and replacing links
