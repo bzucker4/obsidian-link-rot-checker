@@ -1,6 +1,8 @@
 # Link Rot Checker
 
-Web pages disappear. A link you saved two years ago in a reading note, a project page or a source list may now lead to a "page not found", a parked domain or nothing at all, and you only find out when you need it. This plugin checks the web links in your notes, lists the ones that no longer work with the notes that use them, and can swap a dead link for its archived copy from the Internet Archive's Wayback Machine.
+Find broken web links in your Obsidian vault and see every note that uses them. When the Wayback Machine has a saved copy, you can replace the dead URL from the report.
+
+**Try one note first.** [Install the plugin](#installation), open a note, and run **Link Rot Checker: Check web links in the current note** from the command palette. Review the results before scanning your vault. [See what leaves your device](#privacy-and-network-use).
 
 It pairs with Broken Heading Links, which finds links inside your vault that point to headings and blocks that no longer exist. This plugin does the same for links that leave your vault.
 
