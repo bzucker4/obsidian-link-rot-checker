@@ -6,6 +6,12 @@ Find broken web links in your Obsidian vault and see every note that uses them. 
 
 It pairs with Broken Heading Links, which finds links inside your vault that point to headings and blocks that no longer exist. This plugin does the same for links that leave your vault.
 
+**Which links need attention?**
+
+![Example for Link Rot Checker. HTTP 404, Not found. Sign-in required, Unverified. Network timeout, No answer.](docs/atlas-example.png)
+
+Check an archived copy before replacing a missing page. Open a sign-in link manually and retry a timeout later.
+
 ## Features
 
 - **Finds every web link:** Markdown links and images, `<autolinks>`, bare URLs, HTML `href` and `src` attributes, and URLs in frontmatter. Links in code blocks, inline code and `%% comments %%` are left out.
@@ -65,7 +71,7 @@ Publishing a GitHub release tagged with the version in `manifest.json` (for exam
 
 ## Support
 
-If this plugin saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/bzucker4).
+Help improve link classification and test Obsidian updates by [sponsoring Link Rot Checker on GitHub](https://github.com/sponsors/bzucker4).
 
 ## License
 
